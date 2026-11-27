@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>placebo_settings.color_map_preset</key>
+	<string>high_quality</string>
+	<key>placebo_settings.contrast_recovery</key>
+	<real>0.3</real>
+	<key>placebo_settings.deband</key>
+	<string>yes</string>
+	<key>placebo_settings.deinterlace</key>
+	<string>no</string>
+	<key>placebo_settings.deinterlace_algo</key>
+	<string>yadif</string>
+	<key>placebo_settings.deinterlace_preset</key>
+	<string>default</string>
+	<key>placebo_settings.deinterlace_skip_spatial</key>
+	<string>no</string>
+	<key>placebo_settings.peak_detect_preset</key>
+	<string>high_quality</string>
+	<key>placebo_settings.peak_percentile</key>
+	<real>99.995</real>
+	<key>placebo_settings.upscaler</key>
+	<string>ewa_lanczos4sharpest</string>
+	<key>placebo_settings.version</key>
+	<string>0</string>
+</dict>
+</plist>

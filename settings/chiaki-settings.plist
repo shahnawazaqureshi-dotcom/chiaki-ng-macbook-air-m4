@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>settings.bitrate_local_ps5</key>
+	<integer>39000</integer>
+	<key>settings.bitrate_remote_ps5</key>
+	<integer>0</integer>
+	<key>settings.codec_local_ps5</key>
+	<string>h265</string>
+	<key>settings.direct_frame_mapping</key>
+	<true/>
+	<key>settings.idr_on_fec_failure</key>
+	<true/>
+	<key>settings.placebo_frame_mixer</key>
+	<string>none</string>
+	<key>settings.placebo_preset</key>
+	<string>high_quality_advanced_spatial</string>
+	<key>settings.resolution_local_ps5</key>
+	<string>1080p</string>
+	<key>settings.resolution_remote_ps5</key>
+	<string>1080p</string>
+	<key>settings.vsync</key>
+	<true/>
+</dict>
+</plist>
