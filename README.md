@@ -38,7 +38,7 @@ They're tuned for the best picture on a strong home Wi-Fi connection.
 2. Run:
 
    ```bash
-   git clone <this repo's URL>
+   git clone https://github.com/shahnawazaqureshi-dotcom/chiaki-ng-macbook-air-m4.git
    cd chiaki-ng-macbook-air-m4
    ./restore.sh
    ```
