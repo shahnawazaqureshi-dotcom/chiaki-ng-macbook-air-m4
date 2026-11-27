@@ -59,16 +59,31 @@ The difference is how clean that 1080p looks: more data per frame, a better code
 
 ## Apply these settings
 
-1. Download chiaki-ng from its [official releases page](https://github.com/streetpea/chiaki-ng/releases), then pair it with your PS5.
-2. Run:
+First, download chiaki-ng from its [official releases page](https://github.com/streetpea/chiaki-ng/releases) and pair it with your PS5.
+
+### Option 1: download the ZIP (no coding tools needed)
+
+1. Download **[chiaki-ng-macbook-air-m4.zip](https://github.com/shahnawazaqureshi-dotcom/chiaki-ng-macbook-air-m4/releases/latest/download/chiaki-ng-macbook-air-m4.zip)** from the [latest release](https://github.com/shahnawazaqureshi-dotcom/chiaki-ng-macbook-air-m4/releases/latest).
+2. Double-click the ZIP in your Downloads folder to unzip it.
+3. Open the **Terminal** app and run:
 
    ```bash
-   git clone https://github.com/shahnawazaqureshi-dotcom/chiaki-ng-macbook-air-m4.git
-   cd chiaki-ng-macbook-air-m4
-   ./restore.sh
+   bash ~/Downloads/chiaki-ng-macbook-air-m4/restore.sh
    ```
 
-3. Open chiaki-ng and start playing.
+4. Open chiaki-ng and start playing.
+
+### Option 2: with git
+
+```bash
+git clone https://github.com/shahnawazaqureshi-dotcom/chiaki-ng-macbook-air-m4.git
+cd chiaki-ng-macbook-air-m4
+bash restore.sh
+```
+
+### Option 3: by hand
+
+Don't want to run a script? Open chiaki-ng's settings and copy the values from the tables above.
 
 The script quits chiaki-ng, backs up your current settings to `~/Library/Application Support/Chiaki/`, and writes only the values listed above.
 Your console pairing and PSN sign-in aren't touched.
@@ -118,7 +133,7 @@ defaults write com.chiaki.Chiaki settings.bitrate_local_ps5 -int 20000
 defaults write com.chiaki.pl_render_params placebo_settings.deband -string no
 ```
 
-To go back to the full-quality setup at any time, run `./restore.sh` again.
+To go back to the full-quality setup at any time, run `bash restore.sh` again.
 
 ## What's in this repo
 
@@ -127,3 +142,8 @@ To go back to the full-quality setup at any time, run `./restore.sh` again.
 | `settings/chiaki-settings.plist` | Stream settings |
 | `settings/render-params.plist` | Image-processing settings |
 | `restore.sh` | Applies both files on a Mac |
+| `LICENSE` | MIT: free to use, share and change |
+
+## Help others find it
+
+If this helped you, give the repo a ⭐ so more people find it. Have settings that work better on your Mac? Open an issue and share them.
