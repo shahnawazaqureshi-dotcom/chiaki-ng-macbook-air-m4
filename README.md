@@ -1,7 +1,32 @@
 # chiaki-ng settings for a MacBook Air (M4)
 
-My [chiaki-ng](https://github.com/streetpea/chiaki-ng) settings for PS5 Remote Play on a fanless MacBook Air M4 (16 GB, 2560×1664 Liquid Retina display).
-They're tuned for the best picture on a strong home Wi-Fi connection.
+A guide and ready-to-use settings for playing PS5 games on a fanless MacBook Air M4 with [chiaki-ng](https://github.com/streetpea/chiaki-ng), an open-source PlayStation Remote Play app.
+
+## Why I made this
+
+I wanted to play my PS5 from my MacBook Air with the sharpest, smoothest picture the laptop could give.
+Sony's own PS Remote Play app works, but it keeps most of the quality settings to itself.
+chiaki-ng gives you control over all of them. It took a lot of testing to find values that look great without the laptop running hot, so I saved them here.
+With this repo you can get the same setup in one command, or tune it to your own Mac.
+
+**How it works:** the PS5 runs the game. The Mac only receives a video stream, decodes it and draws it on screen.
+So the Mac isn't running the game. The work it does is decoding the video (the M4 has dedicated hardware for that) and sharpening the picture to fit the screen.
+
+## chiaki-ng compared with Sony's PS Remote Play app
+
+| | Sony PS Remote Play | chiaki-ng with these settings |
+|---|---|---|
+| Source code | Closed | Open source, anyone can review it |
+| Stream quality (bitrate) | Chosen by the app, no control | You set it: 39 Mbps here, for a much cleaner picture on home Wi-Fi |
+| Video codec | Chosen by the app | H.265 (HEVC): more detail per Mbps, decoded in hardware by the M4 |
+| Upscaling to the Retina screen | Basic scaling | High-quality libplacebo rendering: a sharp EWA Lanczos upscaler, debanding and contrast recovery |
+| Frame pacing | Fixed | Vsync on for no tearing, and no frame blending for the lowest input delay |
+| Recovery from lost packets | Automatic | Asks for a fresh keyframe immediately, so glitches clear faster |
+| Controllers | PlayStation controllers | PlayStation controllers and many others |
+| Fine-tuning | Resolution and frame rate only | Every setting below can be changed |
+
+Both apps stream PS5 games at up to 1080p and 60 fps.
+The difference is how clean that 1080p looks: more data per frame, a better codec and better upscaling to the laptop's 2560×1664 screen.
 
 ## The settings
 
@@ -9,11 +34,11 @@ They're tuned for the best picture on a strong home Wi-Fi connection.
 
 | Setting | Value | Why |
 |---|---|---|
-| Resolution (local) | 1080p | The highest PS5 stream quality that holds steady on home Wi-Fi |
+| Resolution (local) | 1080p | The highest stream quality chiaki-ng offers for PS5 |
 | Resolution (remote) | 1080p | Same quality away from home |
 | Frame rate | 60 fps (default) | Smooth motion |
 | Codec | H.265 (HEVC) | Better picture per Mbps. The M4 decodes it in hardware |
-| Bitrate (local) | 39,000 kbps | High quality on a strong local connection |
+| Bitrate (local) | 39,000 kbps | High quality on a strong home connection |
 | Bitrate (remote) | Automatic | Adapts to the connection |
 | Vsync | On | No screen tearing |
 | Frame mixer | None | Lowest input delay |
@@ -24,7 +49,7 @@ They're tuned for the best picture on a strong home Wi-Fi connection.
 
 | Setting | Value |
 |---|---|
-| Render preset | High quality, advanced spatial |
+| Render preset | High quality, advanced spatial (the heaviest and sharpest) |
 | Upscaler | EWA Lanczos 4 (sharpest), from 1080p to the display |
 | Debanding | On |
 | Color mapping | High quality |
@@ -32,9 +57,9 @@ They're tuned for the best picture on a strong home Wi-Fi connection.
 | Contrast recovery | 0.3 |
 | Deinterlacing | Off |
 
-## Apply these settings on a Mac
+## Apply these settings
 
-1. Install chiaki-ng and pair it with your PS5 first.
+1. Download chiaki-ng from its [official releases page](https://github.com/streetpea/chiaki-ng/releases), then pair it with your PS5.
 2. Run:
 
    ```bash
@@ -43,14 +68,62 @@ They're tuned for the best picture on a strong home Wi-Fi connection.
    ./restore.sh
    ```
 
+3. Open chiaki-ng and start playing.
+
 The script quits chiaki-ng, backs up your current settings to `~/Library/Application Support/Chiaki/`, and writes only the values listed above.
 Your console pairing and PSN sign-in aren't touched.
 
-## Tips
+## Keeping your laptop and accounts safe
 
-- **On battery or a phone hotspot:** lower the bitrate to 5,000–10,000 kbps and pick a lighter render preset. The advanced-spatial preset is the heaviest load on the Mac.
-- **The first few seconds after a change may stutter** while the GPU shaders are rebuilt.
+- **This repo holds no secrets.** No PSN account ID, password or tokens, no Remote Play keys, and no console PIN, MAC address, IP address or Wi-Fi name.
+- **chiaki-ng never stores your PSN password.** It keeps sign-in tokens and pairing keys locally in `~/Library/Preferences/com.chiaki.Chiaki.plist`.
+  **Never share or upload that file.** Share settings the way this repo does: copy only the setting values.
+- **Read `restore.sh` before you run it.** It's about 20 lines, and it only reads the two files in `settings/` and writes those values with macOS's `defaults` command. It downloads nothing and needs no admin password.
+- **Install chiaki-ng only from its official GitHub releases.** Copies from elsewhere may be modified.
+- **On your home network,** the video goes straight from the PS5 to the Mac and never leaves your network.
+- **If you think your tokens leaked,** sign out of PSN in chiaki-ng, change your PSN password, then unpair the Mac on the PS5 and pair it again.
 
-## What's not in this repo
+## Tune it: smoother play or less load on the Mac
 
-No PSN account ID or tokens, no Remote Play keys, no console PIN, MAC address or IP, and no Wi-Fi network names.
+The defaults above favor picture quality. If the Mac gets warm, the battery drains fast, or the stream stutters, change these one at a time, from the top.
+
+| Goal | Change | Effect |
+|---|---|---|
+| Less load on the GPU | Render preset → `high_quality_spatial`, `high_quality`, `default` or `fast` (lightest) | The biggest saving. `default` still looks good on a 13" screen |
+| Less load on the GPU | Debanding → off | Small saving. Banding only shows in dark gradients |
+| Less load on the GPU | Upscaler → `ewa_lanczossharp` or `lanczos` | Slightly softer, lighter |
+| Smoother over weak Wi-Fi or a phone hotspot | Bitrate → 15,000–20,000 kbps, or 5,000–10,000 on a hotspot | Fewer stutters, softer picture |
+| Smoother over weak Wi-Fi | Resolution → 720p | Much less data. Fine for fast games |
+| Longer battery life | Turn on Low Power Mode (System Settings → Battery) | The Mac runs cooler and lasts longer |
+| Lower input delay | Keep the frame mixer on `none`, and connect the PS5 by Ethernet | Ethernet is the biggest network upgrade |
+| Fewer drops on Wi-Fi | Use 5 GHz Wi-Fi and sit near the router | More stable stream |
+
+### Change settings in the app
+
+Open chiaki-ng → **Settings**. Resolution, bitrate and codec are with the video and streaming settings. Render preset, upscaler and debanding are with the renderer (placebo) settings. The exact names can vary between chiaki-ng versions.
+
+### Or change them from the Terminal
+
+Quit chiaki-ng first. For example, a lighter profile for battery:
+
+```bash
+defaults write com.chiaki.Chiaki settings.placebo_preset -string default
+```
+
+```bash
+defaults write com.chiaki.Chiaki settings.bitrate_local_ps5 -int 20000
+```
+
+```bash
+defaults write com.chiaki.pl_render_params placebo_settings.deband -string no
+```
+
+To go back to the full-quality setup at any time, run `./restore.sh` again.
+
+## What's in this repo
+
+| File | What it is |
+|---|---|
+| `settings/chiaki-settings.plist` | Stream settings |
+| `settings/render-params.plist` | Image-processing settings |
+| `restore.sh` | Applies both files on a Mac |
